@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="./css/style.css">
+        <link rel="shortcut icon" type="image/svg" href="./img/abeja.png">
+        <title>My PC</title>
+    </head>
+    <body>
+        <div class="desktop">
+            <!--Wallpaper-->
+            <div id="wallpaper" class="wallpaper">
+                <img src="./img/wallp-tree.svg" class="position-absolute" alt="">
+            <!--Desktop drag selection box-->
+                <div class="selecrect closed">
+                    <svg>
+                        <rect rx="7" ry="7"/>
+                    </svg>
+                </div>
+                <div class="starWrapper">
+                </div>
+            </div>
+            <div id="about" class="app d-none text-center">
+                <div class="windowheader d-flex">
+                    <div class="back d-inline-flex" target="myinfo">
+                        <img class="d-none back-btn" src="./img/back.png" alt="">
+                    </div>
+                    <h4 class="m-2 d-inline-flex">Sobre mí</h4>
+                    <div class="close d-inline-flex" target="about">
+                        <img class="close-btn" src="./img/close.png" alt="">
+                    </div>
+                </div>
+                <div id="myinfo" class="overscroll row m-0 py-3 px-4">
+                    <div class="col-12 col-md-6">
+                        <h3 class="text-start">Franco Pérez</h3>
+                        <p>Soy un Desarrollador Web Fullstack comprometido en construir aplicaciones robustas, escalables, responsivas y amigables. Me considero detallista y enfocado en entregar un producto de calidad. Actualmente trabajo en frontend con HTML, Bootstrap, Javascript y CSS personalizados, y en backend con Node.js, Express y Bases de Datos SQL.</p>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div id="perfilpic">
+                            <img id="perfilimg" src="./img/abeja.png" alt="Mi foto de perfil">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <h5 class="text-start">Aprendiendo:</h5>
+                        <p>Bun, Tailwinds, Vue, Typescript</p>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <h5 class="text-start">Interesado en:</h5>
+                        <p>Docker, React, HTML Canvas, Python, C++</p>
+                    </div>
+                </div>
+            </div>
+            <div id="portfolio" class="app d-none text-center">
+                <div class="windowheader d-flex">
+                    <div class="back d-inline-flex" target="folder">
+                        <img class="d-none back-btn" src="./img/back.png" alt="">
+                    </div>
+                    <h4 class="m-2 d-inline-flex">Proyectos</h4>
+                    <div class="close d-inline-flex" target="portfolio">
+                        <img class="close-btn" src="./img/close.png" alt="">
+                    </div>
+                </div>
+                <div id="folder" class="main-page overscroll row m-0 py-3 px-4">
+                    <div class="folicon col-6 col-sm-4 col-md-3 col-xxl-2">
+                        <div id="proj1" class="card bg-transparent openpage" target="folder">
+                            <div class="card-body">
+                                <img src="./img/proj1.png" alt="Cool Wallet">
+                                <p class="card-title" title="Cool Wallet">Cool Wallet</p>
+                                <p class="card-subtitle mb-2 text-body-secondary" title="Node/Express">Node/Express</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="folicon col-6 col-sm-4 col-md-3 col-xxl-2">
+                        <div id="proj2" class="card bg-transparent openpage" target="folder">
+                            <div class="card-body">
+                                <img src="./img/proj2.png" alt="Task Manager">
+                                <p class="card-title" title="Task Manager">Task Manager</p>
+                                <p class="card-subtitle mb-2 text-body-secondary" title="Javascript/Bootstrap">Javascript/Bootstrap</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="folicon col-6 col-sm-4 col-md-3 col-xxl-2">
+                        <div id="proj3" class="card bg-transparent openpage" target="folder">
+                            <div class="card-body">
+                                <img src="./img/proj3.png" alt="Web Desktop">
+                                <p class="card-title" title="Web Desktop">Web Desktop</p>
+                                <p class="card-subtitle mb-2 text-body-secondary" title="HTML/Javascript/CSS">HTML/Javascript/CSS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-proj1" class="page d-none m-0 py-3 px-4">
+                    <div class="card bg-transparent">
+                        <div class="card-body">
+                            <a href="https://github.com/Franzcoz/node-app" target="_blank"><img src="./img/proj1.png" alt="Cool Wallet"></a>
+                            <h5 class="card-title" title="Cool Wallet">Cool Wallet</h5>
+                            <h6 class="card-subtitle mb-2 text-body-secondary" title="Node/Express">Node/Express</h6>
+                            <p class="card-text">Aplicación web para gestión de activos financieros con Node.js y Express.</p>
+                            <a class="text-decoration-none" target="_blank" href="https://github.com/Franzcoz/node-app" class="card-link">Visitar proyecto</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-proj2" class="page d-none m-0 py-3 px-4">
+                    <div class="card bg-transparent">
+                        <div class="card-body">
+                            <a href="https://github.com/Franzcoz/tareas" target="_blank"><img src="./img/proj2.png" alt="Task Manager"></a>
+                            <h5 class="card-title" title="Task Manager">Task Manager</h5>
+                            <h6 class="card-subtitle mb-2 text-body-secondary" title="Javascript/Bootstrap">Javascript/Bootstrap</h6>
+                            <p class="card-text">Aplicación web frontend para gestión de tareas utilizando Javascript y Bootstrap. Incluye formulario para ingreso de tareas y generación de temporizadores.</p>
+                            <a class="text-decoration-none" target="_blank" href="https://github.com/Franzcoz/tareas" class="card-link">Visitar proyecto</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-proj3" class="page d-none m-0 py-3 px-4">
+                    <div class="card bg-transparent">
+                        <div class="card-body">
+                            <a href="https://gitlab.com/plasma-demo/plasma-demo" target="_blank"><img src="./img/proj3.png" alt="Web Desktop"></a>
+                            <h5 class="card-title" title="Web Desktop">Web Desktop</h5>
+                            <h6 class="card-subtitle mb-2 text-body-secondary" title="HTML/Javascript/CSS">HTML/Javascript/CSS</h6>
+                            <p class="card-text">Proyecto que replica una popular interfaz gráfica de Escritorio para Linux conocida como Plasma utilizando HTML/Javascript/CSS. La idea principal es ofrecer una web demo básica. El proyecto se encuentra en desarrollo y sirvió como base e inspiración para la creación de este portafolio.</p>
+                            <a class="text-decoration-none" target="_blank" href="https://gitlab.com/plasma-demo/plasma-demo" class="card-link">Visitar proyecto</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contact" class="app d-none text-center frame">
+                <div class="windowheader d-flex">
+                    <div class="back d-inline-flex" target="mycontact">
+                        <img class="d-none back-btn" src="./img/back.png" alt="">
+                    </div>
+                    <h4 class="m-2 d-inline-flex">Contacto</h4>
+                    <div class="close d-inline-flex" target="contact">
+                        <img class="close-btn" src="./img/close.png" alt="">
+                    </div>
+                </div>
+                <div id="mycontact" class="main-page overscroll row m-0 py-3 px-4">
+                    <div class="contact-card col-12 col-md-6 col-xxl-4">
+                        <a class="text-decoration-none" href="https://www.linkedin.com/in/franco-p-749386403" target="_blank">
+                            <div id="linkedin" class="card bg-transparent">
+                                <div class="card-body">
+                                    <img src="./img/linkedIn.png" alt="Linkedin">
+                                    <div class="w-100">
+                                        <h6 class="card-title" title="Linkedin">Mi Perfil de Linkedin</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="contact-card col-12 col-md-6 col-xxl-4">
+                        <a class="text-decoration-none" href="https://www.github.com/Franzcoz" target="_blank">
+                            <div id="github" class="card bg-transparent">
+                                <div class="card-body">
+                                    <img src="./img/github.png" alt="Github">
+                                    <div class="w-100">
+                                        <h6 class="card-title" title="Github">Mi Perfil de Github</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="contact-card col-12 col-md-6 col-xxl-4">
+                        <a class="text-decoration-none" href="mailto:franco.pv@protonmail.com" target="_blank">
+                            <div id="email" class="card bg-transparent">
+                                <div class="card-body">
+                                    <img src="./img/email.png" alt="email">
+                                    <div class="w-100">
+                                        <h6 class="card-title" title="email">Envíame un correo</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!--Desktop Panel-->
+            <!-- <div class="panel-container"> -->
+                <!-- This class float-space is for the gap in floating panel-->
+                <div id="panel" class="panel appear">
+                    <img class="branch" src="./img/branch.svg" alt="">
+                    <div class="icons">
+                        <div id="about-icon" class="icon">
+                            <img class="menu panel-item" src="./img/home.svg">
+                        </div>
+                        <div id="portfolio-icon" class="icon">
+                            <img class="menu panel-item" src="./img/docu.svg">
+                        </div>
+                        <div id="contact-icon" class="icon">
+                            <img class="menu panel-item" src="./img/contact.svg">
+                        </div>
+                    </div>
+                </div>
+            <!-- </div> -->
+            <div class="testop">
+            </div>
+        </div>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+        <script type="module" src="./scripts/script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,673 @@
+/* Setting desktop properties */
+
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Noto Sans', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+:root {
+    --vh: 100vh;
+    --bg-color: #c09d865e;
+    --bg-color-solid: #bbabe8;
+    --txt-color-1: #072c23;
+    --txt-color-2: #183212;
+    --link-color: #223951;
+}
+
+@font-face {
+    font-family: 'Raleway Variable';
+    font-style: thin;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(https://cdn.jsdelivr.net/fontsource/fonts/raleway:vf@latest/latin-wght-normal.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+* {
+    font-family: 'Raleway Variable', cursive;
+    color: var(--txt-color-1);
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: block;
+    margin: 0px;
+    padding: 0px;;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: url(../img/cursors/default.png) 4 4, default;
+    user-select: none;
+}
+
+div {
+    box-sizing: border-box;
+}
+
+p {
+    text-align: justify;
+}
+
+a {
+    color: var(--link-color);
+}
+
+h1, h2, h3, h4, h5, h6, p, .card-title {
+    color: var(--txt-color-1) !important;
+}
+
+.card-subtitle, .card-text, .card-link {
+    color: var(--txt-color-2) !important;
+}
+
+.t-1 {
+    color: #353839;
+    align-self: center;
+    font-size: 1.98vh;
+}
+
+.t-2 {
+    color: #353839;
+    align-self: center;
+    font-size: 1.8vh;
+}
+
+.t-w {
+    color: #353839;
+    align-self: center;
+    font-size: 2.5vh;
+}
+
+/* Desktop wallpaper */
+
+div.wallpaper {
+    display: block;
+    height: 100vh;
+    width: 100vw;
+    margin: 0%;
+    padding: 0%;
+    background: radial-gradient(circle at 50% 100%, rgba(169, 255, 196, 1) 0%, rgba(51, 204, 205, 1) 75%, rgba(21, 166, 167, 1) 100%);
+    background-size: 100vw 100vh;
+}
+
+div.wallpaper img {
+    width: 75%;
+    left: -5px;
+}
+
+/* Setting basic hide and show rules */
+
+.open {
+    display: block;
+}
+
+/* Background falling stars */
+
+.starWrapper {
+    position: relative;
+    justify-content: space-evenly;
+    height: 100%;
+    font-size: 2rem;
+    overflow: hidden;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 100%;
+    }
+}
+
+@keyframes fall {
+    from {
+        top: -10%;
+    }
+    to {
+        top: 110%;
+    }
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes swing {
+    from {
+        transform: rotate(0.08turn);
+    }
+    to {
+        transform: rotate(-0.08turn);
+    }
+}
+
+.starry {
+    font-size: 12px;
+    position: absolute;
+    animation: fall infinite linear, enter forwards, rotate infinite;
+    pointer-events: none;
+}
+
+.flower {
+    font-size: 12px;
+    position: absolute;
+    transform-origin: 50% -150% 0;
+    animation: fall forwards infinite linear, enter forwards, swing ease-in-out alternate infinite;
+    pointer-events: none;
+}
+
+/* Defining styles for windows */
+
+.app {
+    margin: 0%;
+    padding: 0%;
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    top: 5%;
+    width: 80vw;
+    height: 75%;
+    background-color: var(--bg-color);
+    backdrop-filter: blur(5px);
+    border-radius: 4pt;
+    outline: solid #26c955 1px;
+    box-shadow: 0px 0px 5px #174c26;
+    overflow: clip;
+}
+
+@media only screen and (max-width: 600px) {
+    .app {
+        width: 90%;
+    }
+}
+
+.app div.windowheader {
+	width: 100%;
+	height: 45px;
+	background: linear-gradient(180deg,rgb(69, 255, 125) 0%, rgb(33, 153, 69) 100%);
+	border-radius: 4pt 4pt 0 0;
+}
+
+.app div.overscroll {
+    overflow-y: scroll;
+    height: 89%;
+    display: flex;
+    align-content: baseline;
+}
+
+/* Slide animations when opening/closing windows */
+
+@keyframes slide-up {
+    from {
+        top: 80vh;
+        height: 36vh;
+    }
+}
+
+@keyframes slide-d {
+    to {
+        top: 80vh;
+        height: 36vh;
+    }
+}
+
+.k-slide-up {
+    animation: 0.2s slide-up;
+}
+
+.k-slide-d {
+    animation: 0.2s ease-in slide-d;
+}
+
+/* Panel elements style */
+
+    /* Main panel */
+
+@keyframes zoom {
+    to {
+        width: 31vw;
+        bottom: 2%;
+    }
+}
+
+@keyframes zoomout {
+    from {
+        width: 31vw;
+        bottom: 2%;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0%;
+        bottom: -10%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    @keyframes zoom {
+        to {
+            width: 87vw;
+            bottom: 2%;
+        }
+    }
+
+    @keyframes zoomout {
+        from {
+            width: 87vw;
+            bottom: 2%;
+        }
+    }
+}
+
+@media screen and (min-width: 600px) {
+    @keyframes zoom {
+        to {
+            width: 61vw;
+            bottom: 2%;
+        }
+    }
+
+    @keyframes zoomout {
+        from {
+            width: 61vw;
+            bottom: 2%;
+        }
+    }
+}
+
+@media screen and (min-width: 750px) {
+    @keyframes zoom {
+        to {
+            width: 41vw;
+            bottom: 2%;
+        }
+    }
+
+    @keyframes zoomout {
+        from {
+            width: 41vw;
+            bottom: 2%;
+        }
+    }
+}
+
+@media screen and (min-width: 850px) {
+    @keyframes zoom {
+        to {
+            width: 31vw;
+            bottom: 2%;
+        }
+    }
+
+    @keyframes zoomout {
+        from {
+            width: 31vw;
+            bottom: 2%;
+        }
+    }
+}
+
+div.panel {
+    align-items: center;
+    width: 30vw;
+    bottom: 1%;
+    display: flex;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+}
+
+@media only screen and (max-width: 600px) {
+    div.panel {
+        width: 85vw;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    div.panel {
+        width: 60vw;
+    }
+}
+
+@media only screen and (min-width: 750px) {
+    div.panel {
+        width: 40vw;
+    }
+}
+
+@media only screen and (min-width: 850px) {
+    div.panel {
+        width: 30vw;
+    }
+}
+
+div.panel:hover {
+    animation: zoom 400ms ease-in forwards;
+}
+
+div.hoverout {
+    animation: zoomout 400ms ease-in forwards;
+}
+
+div.panel .branch {
+    background-size: contain;
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: 0%;
+}
+
+div.appear {
+    animation: appear 1000ms forwards;
+}
+
+div.panel .icons {
+    transform: translateY(-50%);
+    position: absolute;
+    top: 40%;
+    justify-content: center;
+    align-items:center;
+    display: inline-flex;
+    padding: 0;
+    width: 100%;
+}
+
+div.panel .icons div {
+    align-content: end;
+    width: 16%;
+    height: auto;
+    border-radius: 3px;
+    margin-left: 4%;
+    margin-right: 4%;
+}
+
+div.panel .icons img {
+    transform-origin: 0% 80% 0;
+    width: 100%;
+    background-size: contain;
+}
+
+div.panel .icons img:hover {
+    background-image: radial-gradient(#c6c6c650, #d4f2ff00);
+    transform: scale(112%) rotate(-0.02turn);
+}
+
+.panel .menu-hi {
+    position: absolute;
+    width: 3.7vh;
+    margin: 0 0 0 0.4vh;
+}
+
+/* Window rules */
+
+.windowheader div.back, div.close {
+    width: 10%;
+    align-items: center;
+}
+
+.windowheader div.close {
+    justify-content: right;
+    margin-right: 5pt;
+}
+
+.windowheader div.back {
+    justify-content: left;
+    margin-left: 5pt;
+}
+
+.windowheader img {
+    height: 20pt;
+}
+
+@keyframes btnclick {
+    to {
+        height: 50%;
+    }
+}
+
+.windowheader img.clicked {
+    animation: btnclick 60ms ease-in-out 2 alternate both;
+}
+
+.windowheader h4 {
+    width: 80%;
+    justify-content: center;
+}
+
+#perfilpic {
+    align-content: center;
+    height: 100%;
+}
+
+@keyframes floating {
+    from {
+        transform: translateY(-2%);
+    }
+    to {
+        transform: translateY(2%);
+    }
+}
+
+@keyframes prflclick {
+    to {
+        zoom: 1.05;
+    }
+}
+
+#perfilpic img {
+    height: 30vw;
+    border-radius: 50%;
+    box-shadow: 5px 7px 9px #174c26ba;
+    animation: floating 3500ms ease-in-out alternate infinite both;
+}
+
+#perfilpic img:hover {
+    height: 31vw;
+}
+
+@media screen and (min-width: 768px) {
+    #perfilpic img {
+        height: 20vw;
+    }
+
+    #perfilpic img:hover {
+        height: 21vw;
+    }
+}
+
+#perfilpic img.clicked {
+    animation: prflclick 60ms ease-in-out 2 alternate both, floating 3500ms ease-in-out alternate infinite both;
+}
+
+#folder .folicon {
+    height: fit-content;
+    font-size: 80%;
+}
+
+#folder .card {
+    margin: 2%;
+    height: fit-content;
+    border: none;
+    overflow: hidden;
+}
+
+#folder .card:hover {
+    outline-style: solid;
+    outline-color: rgb(21, 128, 87);
+    outline-width: 1px;
+}
+
+#folder .card img {
+    background-size: contain;
+    border-radius: 3pt;
+    height: 20vw;
+}
+
+#folder .card-body {
+    padding: 5%;
+    margin: 0;
+    display: block;
+    text-wrap: nowrap;
+}
+
+#folder .card-body p {
+    margin: 0 !important;
+    height: fit-content;
+    overflow: scroll;
+    text-align: center;
+}
+
+#folder .card-body p.card-title {
+    font-size: medium;
+    margin: 0 !important;
+}
+
+@media only screen and (max-width: 600px) {
+    #folder .card img {
+        height: 12vw;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    #folder .card img {
+        height: 9vw;
+    }
+}
+
+@media only screen and (min-width: 850px) {
+    #folder .folicon {
+        height: fit-content;
+        font-size: 90%;
+    }
+    
+    #folder .card-body p.card-title {
+        font-size: large;
+        margin: 0 !important;
+    }
+}
+
+.page {
+    height: 85%;
+    overflow: scroll;
+	margin: 10px !important;
+	background-color: #d4e4cb5c;
+	border-radius: 5pt;
+}
+
+.page .card {
+    border-style: none;
+}
+
+.page .card img {
+    background-size: contain;
+    border-radius: 3pt;
+    width: 45vw;
+}
+
+@media only screen and (min-width: 600px) {
+    .page .card img {
+        width: 30vw;
+    }
+}
+
+@media only screen and (min-width: 850px) {
+    .page .card img {
+        width: 20vw;
+    }
+}
+
+.page .card-body {
+    padding: 2%;
+    margin: 0;
+    display: block;
+}
+
+.page .card-body p, a {
+    margin: 0 !important;
+    height: fit-content;
+    overflow: scroll;
+    text-align: center;
+    font-size: 90%;
+}
+
+/* Contact page */
+
+#mycontact .contact-card {
+    height: fit-content;
+    font-size: 80%;
+}
+
+#mycontact .card {
+    margin: 2%;
+    height: fit-content;
+    border: none;
+    overflow: hidden;
+}
+
+#mycontact .card:hover {
+    outline-style: solid;
+    outline-color: rgb(21, 128, 87);
+    outline-width: 1px;
+}
+
+#mycontact .card-body {
+    display: inline-flex;
+    align-items: center;
+}
+
+#mycontact .card img {
+    background-size: contain;
+    border-radius: 3pt;
+    height: 12vw;
+}
+
+@media only screen and (max-width: 600px) {
+    #mycontact .card img {
+        height: 10vw;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    #mycontact .card img {
+        height: 8vw;
+    }
+}
+
+/* Wallpaper selection rectangle */
+
+div.selecrect {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    min-width: none;
+    min-height: none;
+}
+
+div.selecrect svg {
+    width: 100%;
+    height: 100%;
+}
+
+div.selecrect svg rect {
+    stroke:#24454e;
+    stroke-width: 0.2px;
+    opacity: 1;
+    stroke-opacity: 100%;
+    fill: #24454e78;
+    fill-opacity: 0.2;
+}
