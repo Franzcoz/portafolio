@@ -445,12 +445,8 @@ div.panel .icons img:hover {
 }
 
 #pic {
-    height: 32vw;
-}
-
-#perfilpic {
-    align-content: center;
-    height: 100%;
+    align-self: center;
+    height: 11rem;
 }
 
 @keyframes floating {
@@ -469,27 +465,41 @@ div.panel .icons img:hover {
 }
 
 #perfilpic img {
-    height: 30vw;
+    height: 10rem;
     border-radius: 50%;
     box-shadow: 5px 7px 9px #174c26ba;
     animation: floating 3500ms ease-in-out alternate infinite both;
 }
 
 #perfilpic img:hover {
-    height: 31vw;
+    height: 10.5rem;
 }
 
 @media screen and (min-width: 768px) {
     #pic {
-        height: 22vw;
+        height: 18rem;
     }
-    
+
     #perfilpic img {
-        height: 20vw;
+        height: 17rem;
     }
 
     #perfilpic img:hover {
-        height: 21vw;
+        height: 17.5rem;
+    }
+}
+
+@media screen and (min-width: 1300px) {
+    #pic {
+        height: 21rem;
+    }
+    
+    #perfilpic img {
+        height: 20rem;
+    }
+
+    #perfilpic img:hover {
+        height: 20.5rem;
     }
 }
 
