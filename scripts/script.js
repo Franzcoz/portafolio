@@ -174,18 +174,3 @@ backbtn.forEach((back) => {
         }, 200);
     }, true);
 });
-
-
-/*
-open dolphin:
-
-openWindow(dolphin);
-
-closing dolphin:
-
-closeWindow(dolphin);
-
-close all windows:
-
-closeWindow(apps);
-*/
